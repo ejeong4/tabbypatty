@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tabbypatty.</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+      <span class="brand-name">tabbypatty.</span>
+    </div>
+    <nav class="nav" aria-label="Pages">
+      <a href="#groups" data-page="groups">Groups</a>
+      <a href="#saved" data-page="saved">Saved <span id="savedCount" class="num"></span></a>
+      <a href="#settings" data-page="settings">Settings</a>
+    </nav>
+    <button id="expandBtn" class="chip small" title="Open in a full tab" aria-label="Open in a full tab" hidden>↗</button>
+  </header>
+
+  <main>
+    <div id="banner" class="banner" role="alert" hidden></div>
+
+    <!-- Groups page; first run shows the welcome instead -->
+    <section id="page-groups" class="page" hidden>
+      <div id="welcome" class="welcome" hidden>
+        <h1 class="title">Get started</h1>
+        <p class="intro">Every open tab is a decision you haven't made yet. Claude groups your tabs by what you're working on, and you decide what happens to each group.</p>
+        <div class="meta three">
+          <div class="meta-col"><div class="meta-label">1 — Read</div><p>Claude reads the titles of your open tabs. Only titles and web addresses.</p></div>
+          <div class="meta-col"><div class="meta-label">2 — Group</div><p>It sorts them by project or task, not by website.</p></div>
+          <div class="meta-col"><div class="meta-label">3 — Decide</div><p>Keep a group open in your tab bar, or close it. Either way, it's saved.</p></div>
+        </div>
+        <form id="welcomeForm" class="welcome-form">
+          <label for="welcomeKey" class="meta-label">To start, paste a Claude API key</label>
+          <div class="key-row">
+            <input id="welcomeKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" required>
+            <button class="primary" type="submit">Group my tabs</button>
+          </div>
+          <p class="hint"><a href="https://console.anthropic.com/settings/keys" target="_blank">Get a key ↗</a> · Stored only in this browser. Never sent: email, banking, payment, password, sign-in, pinned and incognito tabs.</p>
+        </form>
+      </div>
+
+      <div id="groupsHome" hidden>
+        <h1 class="title">Groups</h1>
+        <p id="homeNotice" class="notice" role="status" hidden></p>
+        <section id="suggest" class="suggest" aria-label="Suggested groups"></section>
+      </div>
+    </section>
+
+    <section id="page-saved" class="page" hidden>
+      <h1 class="title">Saved</h1>
+      <div id="savedBody" class="suggest"></div>
+    </section>
+
+    <section id="page-settings" class="page" hidden>
+      <h1 class="title">Settings</h1>
+      <div class="meta two">
+        <div class="meta-col">
+          <div class="meta-label">Claude</div>
+          <label>API key
+            <input id="anthropicKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+          </label>
+          <p class="hint">Used to group your tabs. <a href="https://console.anthropic.com/settings/keys" target="_blank">Get a key ↗</a></p>
+        </div>
+        <div class="meta-col">
+          <div class="meta-label">Grouping</div>
+          <label class="check">
+            <input id="autoSuggest" type="checkbox" checked>
+            Group my tabs when I open tabbypatty. Never in the background.
+          </label>
+          <label class="check">
+            <input id="addToSaved" type="checkbox" checked>
+            Let Claude add new tabs to my saved groups. This shares their names and notes with Claude.
+          </label>
+          <p class="hint">Tabs that are pinned, already in a tab group, or private (email, banking, payment, password, sign-in, incognito) are never sent to Claude.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Group details (suggested or saved) -->
+  <div id="drawerScrim" class="scrim" hidden></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
